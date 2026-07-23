@@ -1,5 +1,5 @@
 import React from 'react';
-import { View, Text, StyleSheet } from 'react-native';
+import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
 import Icon from 'react-native-vector-icons/Ionicons';
 import FAIcon from 'react-native-vector-icons/FontAwesome';
 
@@ -7,11 +7,17 @@ interface EmotionButtonProps {
   icon: string;
   text: string;
   color: string;
+  onPress?: () => void;
 }
 
-export function EmotionButton({ icon, text, color }: EmotionButtonProps) {
+export function EmotionButton({ icon, text, color, onPress }: EmotionButtonProps) {
   return (
-    <View style={styles.emotionButtonContainer}>
+    <TouchableOpacity
+      style={styles.emotionButtonContainer}
+      onPress={onPress}
+      disabled={!onPress}
+      activeOpacity={0.7}
+    >
       <View style={[styles.emotionButton, { backgroundColor: color }]}>
         {text === 'Angry' ? (
           <FAIcon name={icon} size={50} color="#fff" />
@@ -20,7 +26,7 @@ export function EmotionButton({ icon, text, color }: EmotionButtonProps) {
         )}
       </View>
       <Text style={styles.emotionText}>{text}</Text>
-    </View>
+    </TouchableOpacity>
   );
 }
 
