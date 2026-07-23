@@ -2,7 +2,7 @@ import React from 'react';
 import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
 import { NavigationProp } from '@react-navigation/native';
 import Background from '../Components/Background';
-import { EmotionButton } from '../Components/EmotionButton'; // Adjust the path as needed
+import { EmotionButton } from '../Components/EmotionButton';
 
 interface WelcomeProps {
   navigation: NavigationProp<any>;
@@ -13,6 +13,10 @@ export default function HomeScreen({ navigation }: WelcomeProps) {
     navigation.navigate('Chat');
   };
 
+  const logMood = (mood: string) => {
+    navigation.navigate('Mood', { mood });
+  };
+
   return (
     <Background>
       <View style={styles.container}>
@@ -21,10 +25,10 @@ export default function HomeScreen({ navigation }: WelcomeProps) {
           <Text style={styles.dailyCareText}>Daily Care</Text>
           <Text style={styles.feelingText}>How are you feeling today?</Text>
           <View style={styles.buttonContainer}>
-            <EmotionButton icon="happy-outline" text="Happy" color="#ffcbce" />
-            <EmotionButton icon="sad-outline" text="Sad" color="#c2dcff" />
-            <EmotionButton icon="bolt" text="Angry" color="#fbcdae" />
-            <EmotionButton icon="alert-outline" text="Anxious" color="#b8b8f8" />
+            <EmotionButton icon="happy-outline" text="Happy" color="#ffcbce" onPress={() => logMood('Happy')} />
+            <EmotionButton icon="sad-outline" text="Sad" color="#c2dcff" onPress={() => logMood('Sad')} />
+            <EmotionButton icon="bolt" text="Angry" color="#fbcdae" onPress={() => logMood('Angry')} />
+            <EmotionButton icon="alert-outline" text="Anxious" color="#b8b8f8" onPress={() => logMood('Anxious')} />
           </View>
         </View>
         <View style={styles.startAChatContainer}>

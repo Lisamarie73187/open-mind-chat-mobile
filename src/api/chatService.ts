@@ -9,12 +9,12 @@ interface MessageObj {
   export const fetchChatData = async (userMessageObj: MessageObj): Promise<string | null> => {
     console.log('test')
     try {
-      const response = await fetch('http://localhost:3000/api/chat', {
+      const response = await fetch('http://localhost:3000/api/chatAI', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
         },
-        body: JSON.stringify(userMessageObj),
+        body: JSON.stringify(userMessageObj.message),
       });
   
       console.log('response', response)

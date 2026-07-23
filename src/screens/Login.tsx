@@ -16,7 +16,7 @@ const Login = ({ navigation }: LoginProps) => {
   }, []);
 
   const handleAuthAction = useCallback(() => {
-    isSigningUp ? console.log('Signed up') : navigation.navigate('HomeScreen');
+    isSigningUp ? console.log('Signed up') : navigation.navigate('MainTabs');
   }, [isSigningUp, navigation]);
 
   const toggleSignUp = useCallback(() => {
